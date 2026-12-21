@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ACM Mahotsav 2027</title>
+<meta name="claude:search" content="An illustrated horizontal-scroll storytelling website for ACM Mahotsav 2027, the technical fest of the ACM KLH student chapter. As the visitor scrolls, a festival train rides from old Hyderabad past Charminar, a station display board, a billboard of event posters and the tech corridor to the KLH campus gate and a lantern-lit festival courtyard with a boarding-pass registration card. It covers the COGNIX ’27 hackathon schedule, esports and cultural events on 7–8 January 2027 at KLH Bowrampet. Painterly gouache style with pastel pink skies turning to dusk, layered parallax depth, like an illustrated brand journey or travel story site.">
+<meta name="description" content="ACM Mahotsav 2027 · 7–8 January · KLH Bowrampet, Hyderabad. COGNIX ’27 hackathon, esports and a cultural day by the ACM KLH Student Chapter.">
+<meta property="og:title" content="ACM Mahotsav 2027 · Next stop, the festival">
+<meta property="og:description" content="7–8 January 2027 at KLH Bowrampet. COGNIX ’27 hackathon, BGMI and CODM, and a cultural day.">
+<meta name="theme-color" content="#c8102e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23c8102e'/%3E%3Ctext x='32' y='43' font-family='Georgia' font-size='34' fill='white' text-anchor='middle'%3Ea%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;700&display=swap">
+<style>
+:root{--ink:#1d1a2e;--red:#c8102e;--cream:#fbf1e4;--navy:#14164f;--led:#5b8dff;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:#f9cfc6;color:var(--ink);font:16px/1.5 "Inter Tight",system-ui,sans-serif}
+h1,h2,h3{font-family:"Instrument Serif",Georgia,serif;font-weight:400;margin:0;line-height:1.02}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<!-- Boarding loader -->
+<style>
+#load{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#f6c1bb;transition:opacity .7s,visibility .7s}
+#load.off{opacity:0;visibility:hidden}
+.tk{position:relative;width:min(340px,84vw);background:var(--cream);border-radius:16px;padding:22px 24px;box-shadow:0 20px 50px rgba(80,30,40,.2);animation:tkin .6s ease-out}
+.tk::before,.tk::after{content:"";position:absolute;top:50%;width:22px;height:22px;margin-top:-11px;border-radius:50%;background:#f6c1bb}
+.tk::before{left:-11px}.tk::after{right:-11px}
+.tk small{display:block;font-size:12px;color:var(--red);font-weight:500}
+.tk b{display:block;font:400 36px "Instrument Serif";margin:6px 0 14px}
+.tk i{display:block;height:3px;background:#ecd9cb;border-radius:3px;overflow:hidden}
+.tk i::after{content:"";display:block;height:100%;width:var(--lp,0%);background:var(--red);transition:width .3s}
+.tk .hole{position:absolute;right:26px;top:20px;width:16px;height:16px;border-radius:50%;background:#f6c1bb;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+#load.punch .hole{transform:scale(1)}
+@keyframes tkin{from{transform:translateY(20px) rotate(-3deg);opacity:0}}
+</style>
+<div id="load" aria-hidden="true"><div class="tk"><span class="hole"></span><small>ACM Mahotsav · Festival Line</small><b>Boarding…</b><i id="lp"></i></div></div>
+
+<!-- Stage -->
+<style>
+#stage{position:fixed;inset:0;overflow:hidden;background:linear-gradient(#f6c1bb,#fbd9cf 55%,#fde8dc)}
+.layer{position:absolute;left:0;bottom:0;height:100vh;will-change:transform}
+.layer svg{display:block;height:100%;width:auto}
+#grain{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+#train{position:fixed;z-index:12;bottom:2.6vh;left:-24vh;height:18vh;animation:bob 1.1s ease-in-out infinite}
+#train svg{height:100%;width:auto;display:block}
+@keyframes bob{50%{transform:translateY(-.25vh)}}
+.bird{animation:flap .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+@keyframes flap{50%{transform:scaleY(.4)}}
+.lant{animation:rise 6s ease-in-out infinite alternate;transform-box:fill-box}
+@keyframes rise{to{transform:translateY(-30px)}}
+</style>
+<div id="stage" aria-hidden="true">
+  <div class="layer" id="L0"><svg id="s0" viewBox="0 0 2600 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
+  <div class="layer" id="L1"><svg id="s1" viewBox="0 0 3800 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
+  <div class="layer" id="L2"><svg id="s2" viewBox="0 0 7000 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
+  <div id="train"><svg id="tr" viewBox="0 0 1500 200"></svg></div>
+  <div class="layer" id="L3" style="z-index:14"><svg id="s3" viewBox="0 0 8200 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
+</div>
+<div id="grain"></div>
+
+<!-- Header + chapters -->
+<style>
+header{position:fixed;z-index:40;top:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:18px 24px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;background:rgba(251,241,228,.75);backdrop-filter:blur(8px);border-radius:40px;padding:5px 14px 5px 5px}
+.logo i{width:30px;height:30px;border-radius:50%;background:var(--red);display:grid;place-items:center;color:#fff;font:italic 18px "Instrument Serif";font-style:normal}
+nav.ch{display:flex;gap:4px;background:rgba(251,241,228,.75);backdrop-filter:blur(8px);border-radius:40px;padding:5px}
+nav.ch button{border:0;background:none;border-radius:30px;padding:8px 14px;font-size:14px;font-weight:500}
+nav.ch button.on{background:var(--ink);color:var(--cream)}
+.reg{border:0;background:var(--red);color:#fff;border-radius:40px;padding:11px 20px;font-weight:500;text-decoration:none;white-space:nowrap}
+#bar{position:fixed;z-index:40;left:0;top:0;height:3px;background:var(--red);width:0}
+.mstop{display:none;background:rgba(251,241,228,.8);backdrop-filter:blur(8px);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:500}
+@media(max-width:820px){nav.ch{display:none}.mstop{display:block}.logo{font-size:0;gap:0;padding:4px}}
+#wind{position:fixed;z-index:13;left:0;right:0;bottom:6vh;height:14vh;pointer-events:none;opacity:0}
+#wind i{position:absolute;height:2px;border-radius:2px;background:rgba(255,255,255,.85);animation:wd .5s linear infinite}
+@keyframes wd{from{transform:translateX(100vw)}to{transform:translateX(-30vw)}}
+#s2 rect,#s2 path{transition:fill 1.2s}
+#s2.lit rect[fill="#3f4852"],#s2.lit rect[fill="#4c5560"],#s2.lit rect[fill="#3c434b"],#s2.lit rect[fill="#7b8fa8"],#s2.lit rect[fill="#6d86a3"]{fill:#ffd98a}
+#s2.lit path[fill="#5d4a5e"]{fill:#ffcf7a}
+#s2.lit rect[fill="#3b4c66"]{fill:#ffe3a8}
+#tr rect[fill="#3b4c66"]{transition:fill 1.2s}#tr.lit rect[fill="#3b4c66"]{fill:#ffe3a8}
+#hd{position:fixed;z-index:40;left:20px;bottom:20px;border:0;background:var(--cream);border-radius:40px;padding:11px 16px;font-weight:500;box-shadow:0 8px 24px rgba(40,20,40,.25)}
+#faq{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(420px,100vw);background:var(--cream);padding:24px;overflow:auto;transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:20px 0 60px rgba(40,20,40,.25)}
+#faq.on{transform:none}
+#faq h2{font-size:40px;margin:6px 0 4px}
+#faq details{border-top:1px solid #e6cdbd;padding:14px 0}
+#faq summary{cursor:pointer;font-weight:500;list-style:none;display:flex;justify-content:space-between;gap:10px}
+#faq summary::after{content:"+";color:var(--red);font-size:20px;line-height:1}
+#faq details[open] summary::after{content:"–"}
+#faq p{margin:8px 0 0;font-size:15px}
+#faq .x{position:absolute;right:16px;top:16px;border:0;background:none;font-size:26px;width:44px;height:44px}
+#faq a{color:var(--red)}
+</style>
+<div id="bar"></div>
+<header>
+  <div class="logo"><i>a</i>ACM Mahotsav ’27</div>
+  <nav class="ch" id="ch" aria-label="Chapters"></nav><span class="mstop" id="mstop" aria-live="polite"></span>
+  <a class="reg" href="https://tally.so/r/RWzOKj" target="_blank" rel="noopener">Register ↗</a>
+</header>
+
+<!-- Story overlay (moves with mid layer) -->
+<style>
+#ov{position:absolute;left:0;top:0;height:100vh;width:700vh;z-index:20;will-change:transform}
+#ovw{position:fixed;inset:0;z-index:20;pointer-events:none}
+#ov>*{position:absolute;pointer-events:auto}
+.hero{left:max(18px,min(9vh,6vw));top:17vh;width:min(70vh,calc(100vw - 36px))}
+.hero small{font-weight:500;letter-spacing:.02em}
+.hero h1{font-size:clamp(44px,min(11vh,15vw),128px);letter-spacing:-.02em;margin-top:8px}
+.hero h1 em{color:var(--red)}
+.hero p{font-size:18px;max-width:34ch;margin-top:14px}
+.cdw{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:18px}
+.chip{background:var(--ink);color:var(--cream);border-radius:30px;padding:7px 14px;font-size:14px;font-weight:500}
+.cd{display:flex;align-items:baseline;gap:8px}.cd small{font-size:13px}.cd b{font:400 26px "Instrument Serif";color:var(--red);font-variant-numeric:tabular-nums}
+.hint{display:inline-flex;align-items:center;gap:10px;margin-top:20px;font-size:14px;font-weight:500}
+.hint span{width:38px;height:2px;background:var(--ink);position:relative;overflow:hidden}
+.hint span::after{content:"";position:absolute;inset:0;background:var(--red);animation:sl 1.6s infinite}
+@keyframes sl{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.led{left:166.5vh;top:43.5vh;width:43vh;height:17vh;overflow:hidden;color:var(--led);font:500 4.2vh/1 "Inter Tight";padding:2vh 2vh}
+.led div{white-space:nowrap;animation:mq 14s linear infinite}
+.led small{display:block;font-size:1.6vh;color:#9fb6ff;margin-top:2.4vh;white-space:nowrap}
+@keyframes mq{from{transform:translateX(100%)}to{transform:translateX(-160%)}}
+.card{background:var(--cream);border-radius:18px;padding:24px;box-shadow:0 18px 40px rgba(80,30,40,.14)}
+.about{left:218vh;top:11vh;width:min(54vh,86vw)}
+.about h2{font-size:clamp(34px,5.4vh,54px)}
+.about p{margin:12px 0 0}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.stats div{border-top:2px solid var(--red);padding-top:6px}
+.stats b{display:block;font:400 34px "Instrument Serif"}
+.stats span{font-size:13px}
+.note{font-size:12px;opacity:.65;margin-top:10px}
+.bb{left:287vh;top:23.5vh;width:68vh;height:46vh;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.2vh;padding:1.6vh}
+.post{border-radius:4px;padding:1.6vh;display:flex;flex-direction:column;justify-content:space-between;color:#fff;transition:transform .3s;cursor:default}
+.post:hover{transform:translateY(-6px) rotate(-1deg)}
+.post small{font-size:max(11px,1.3vh);opacity:.85}
+.post h3{font-size:max(18px,3.3vh)}
+.post p{margin:0;font-size:max(11px,1.35vh);line-height:1.3}
+.bbh{left:287vh;top:11.5vh;width:68vh}
+.bbh h2{font-size:clamp(30px,4.8vh,52px)}
+.cx{left:372vh;top:9vh;width:min(92vh,92vw);display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:22px}
+.cx .tl{font:italic 22px "Instrument Serif";color:var(--red);margin:4px 0 0}
+.crit{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.crit span{font-size:12px;border:1px solid #e3cbbb;border-radius:20px;padding:3px 10px}
+.go{display:inline-block;margin-top:14px;color:var(--red);font-weight:500}
+.tt{background:var(--navy);color:#e8ecff;border-radius:12px;padding:14px;font-size:14px}
+.tth{color:var(--led);font-weight:500;margin-bottom:8px;font-size:13px}
+.tt .row{display:grid;grid-template-columns:7.2em minmax(0,1fr);gap:8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.12)}
+.tt .row b{color:#ffcf4d;font-weight:500}
+.tt .hl b,.tt .hl span{color:#fff}
+@media(max-width:820px){.cx{grid-template-columns:minmax(0,1fr);max-height:78vh;overflow:auto}}
+.cx .tag{display:inline-block;background:var(--red);color:#fff;border-radius:20px;padding:4px 12px;font-size:13px;font-weight:500}
+.cx h2{font-size:clamp(40px,7vh,72px);margin-top:10px}
+.cx p{margin:10px 0 0}
+.form{right:5vh;top:10vh;width:min(46vh,88vw)}
+.form h2{font-size:clamp(34px,5.6vh,54px);color:#fff}
+.form>p{color:#f6dde6;margin:8px 0 16px}
+.pass{background:var(--cream);border-radius:18px;box-shadow:0 20px 50px rgba(20,10,40,.35);overflow:hidden}
+.ph{display:flex;justify-content:space-between;background:var(--red);color:#fff;padding:12px 18px;font-size:13px;font-weight:500}
+.pr{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:2px dashed #e3cbbb}
+.pr b,.pg b{display:block;font:400 26px "Instrument Serif";line-height:1.1}
+.pass small{font-size:12px;opacity:.7}
+.arw{font-size:24px;color:var(--red)}
+.pg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:14px 18px}
+.pg b{font-size:20px}
+.pb{display:grid;gap:8px;padding:0 18px 14px}
+.pb a{display:block;text-align:center;border-radius:40px;padding:12px;font-weight:500;text-decoration:none}
+.b1{background:var(--red);color:#fff}.b2{border:1.5px solid #3e7a56;color:#2b5e47}
+.soc{display:flex;gap:16px;justify-content:center;padding:10px;border-top:1px solid #ecd9cb;font-size:13px}.soc a{color:var(--ink)}
+label{display:block;font-size:13px;font-weight:500;margin-bottom:10px}
+input,select{display:block;width:100%;margin-top:4px;border:1.5px solid #e6cdbd;border-radius:10px;background:#fff;padding:10px 12px;font-size:16px}
+input:focus,select:focus{outline:none;border-color:var(--red)}
+form button{width:100%;border:0;border-radius:40px;background:var(--red);color:#fff;padding:13px;font-weight:500;margin-top:4px}
+#ok{min-height:20px;font-size:14px;color:var(--red);margin-top:8px}
+@media(max-width:820px){.bb{grid-template-columns:repeat(2,minmax(0,1fr));overflow:hidden}}
+</style>
+<div id="ovw"><div id="ov">
+  <div class="hero">
+    <small>ACM KLH Student Chapter presents</small>
+    <h1>Next stop, <em>Mahotsav</em>.</h1>
+    <p>Board the festival line to KLH Bowrampet, Hyderabad. Two days of building, gaming and performances on <b>7 and 8 January 2027</b>.</p>
+    <div class="cdw"><span class="chip">7–8 Jan 2027 · KLH Bowrampet</span><span class="cd"><small>COGNIX departs in</small><b id="cd">—</b></span></div>
+    <div class="hint"><span></span>Scroll to ride</div>
+  </div>
+  <div class="led"><div>Next stop · KLH Bowrampet · ACM Mahotsav 2027 · 7–8 January · All aboard ·</div><small>Boarding open 19–30 Dec · Festival Line · Platform 1</small></div>
+  <div class="card about">
+    <h2>A festival, powered by code.</h2>
+    <p><b>Mahotsav</b> means a grand celebration. ACM Mahotsav 2027 is hosted by the ACM KLH Student Chapter at KLH Bowrampet Campus, Hyderabad: a hackathon on day one, then esports and a cultural day.</p>
+    <div class="stats"><div><b>7–8 Jan</b><span>2027, two days</span></div><div><b>COGNIX ’27</b><span>Day 1 hackathon</span></div><div><b>BGMI · CODM</b><span>Day 2 esports</span></div><div><b>30 Dec</b><span>Registrations close</span></div></div>
+  </div>
+  <div class="bbh"><h2>Now showing on the festival line.</h2><div class="note" style="margin-top:4px">Cultural events are proposed and depend on college approval. Esports format and rules will be announced separately.</div></div>
+  <div class="bb" id="bb"></div>
+  <div class="card cx">
+    <div class="cxl">
+      <span class="tag">The hackathon · 7 Jan</span>
+      <h2>COGNIX ’27</h2>
+      <p class="tl">One day. One problem. One build.</p>
+      <p>Pick one problem statement from the tracks and build an intelligent full-stack application around it. Show a working prototype, its source repository and a live demo to the judges.</p>
+      <div class="crit"><span>Problem fit</span><span>Technical execution</span><span>Usability</span><span>Real-world impact</span></div>
+      <a class="go" href="https://cognix.acmklh.com/" target="_blank" rel="noopener">Hackathon site ↗</a>
+    </div>
+    <div class="tt" aria-label="COGNIX timetable">
+      <div class="tth">Departures · COGNIX ’27</div>
+      <div class="row"><b>19–30 Dec</b><span>Team registrations</span></div>
+      <div class="row"><b>5 Jan</b><span>Hackathon Kickstarter on WhatsApp</span></div>
+      <div class="row"><b>6 Jan · 6 PM</b><span>Problem statements released</span></div>
+      <div class="row"><b>7 Jan · 8:30</b><span>Build session until 12:30</span></div>
+      <div class="row"><b>12:30</b><span>Lunch</span></div>
+      <div class="row"><b>1:30–3:30</b><span>Project evaluation</span></div>
+      <div class="row hl"><b>Evening</b><span>Winners announced</span></div>
+    </div>
+  </div>
+  <div class="form">
+    <h2>Last stop: the festival.</h2>
+    <p>Registrations for every ACM Mahotsav event are open from 19 to 30 December 2026.</p>
+    <div class="pass">
+      <div class="ph"><span>Boarding pass</span><span>ACM Mahotsav 2027</span></div>
+      <div class="pr"><div><small>From</small><b>Anywhere</b></div><div class="arw">→</div><div><small>To</small><b>KLH Bowrampet</b></div></div>
+      <div class="pg"><div><small>Dates</small><b>7–8 Jan 2027</b></div><div><small>Day 1</small><b>COGNIX ’27</b></div><div><small>Day 2</small><b>Esports · Culture</b></div><div><small>Boarding closes</small><b>30 Dec 2026</b></div></div>
+      <div class="pb">
+        <a class="b1" href="https://tally.so/r/RWzOKj" target="_blank" rel="noopener">Register for COGNIX ↗</a>
+        <a class="b2" href="https://chat.whatsapp.com/Hjec8dQEwEvGMjbufaB4JK" target="_blank" rel="noopener">Join the WhatsApp group ↗</a>
+      </div>
+      <div class="soc"><a href="https://www.instagram.com/acm_klh" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/klhbachupallyacm/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.acmklh.com" target="_blank" rel="noopener">acmklh.com</a></div>
+    </div>
+  </div>
+</div></div>
+
+<div id="wind" aria-hidden="true"></div>
+<button id="hd" aria-controls="faq" aria-expanded="false">Help desk ?</button>
+<aside id="faq" aria-label="Help desk" aria-hidden="true">
+  <button class="x" id="fx" aria-label="Close help desk">×</button>
+  <small style="color:var(--red);font-weight:500">Help desk · COGNIX ’27</small>
+  <h2>Questions, answered.</h2>
+  <details open><summary>How do I register?</summary><p>Fill in the COGNIX ’27 form on Tally. Registrations are open from 19 to 30 December 2026. <a href="https://tally.so/r/RWzOKj" target="_blank" rel="noopener">Open the form ↗</a></p></details>
+  <details><summary>When are the problem statements released?</summary><p>At 6:00 PM on Wednesday, 6 January 2027, on the COGNIX problem statements page. You can start building that evening and continue on campus on 7 January.</p></details>
+  <details><summary>When does the hackathon take place?</summary><p>Thursday, 7 January 2027. Build 8:30 AM – 12:30 PM, lunch 12:30 – 1:30 PM, project evaluation 1:30 – 3:30 PM.</p></details>
+  <details><summary>This is my first hackathon. Where do I start?</summary><p>Read the Hackathon Kickstarter, released on 5 January on the official ACM Mahotsav WhatsApp group. It covers how hackathons work and what to expect.</p></details>
+  <details><summary>Where are winners announced?</summary><p>On the evening of 7 January, and on the COGNIX Results page with the project showcase.</p></details>
+  <details><summary>What happens on 8 January?</summary><p>Esports (BGMI and CODM) from 10:00 AM to 3:00 PM, with proposed cultural events alongside, subject to college approval.</p></details>
+  <p style="margin-top:18px">Still unsure? Ask on the <a href="https://chat.whatsapp.com/Hjec8dQEwEvGMjbufaB4JK" target="_blank" rel="noopener">ACM Mahotsav WhatsApp group ↗</a></p>
+</aside>
+<div id="spacer"></div>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const R=(a,b)=>a+Math.random()*(b-a);
+const PAINT=`<defs>
+<filter id="pt" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="9"/></filter>
+<filter id="pt2" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".06" numOctaves="2" seed="9"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter>
+<filter id="bl"><feGaussianBlur stdDeviation="3"/></filter>
+<pattern id="ties" width="40" height="30" patternUnits="userSpaceOnUse"><rect x="4" y="6" width="22" height="24" fill="#6b4a3a"/></pattern>
+</defs>`;
+
+/* ---------- L0: clouds + birds ---------- */
+let s="";
+function cloud(x,y,k){let c="";for(let i=0;i<6;i++)c+=`<ellipse cx="${x+i*38*k}" cy="${y+R(-14,10)*k}" rx="${R(50,80)*k}" ry="${R(22,34)*k}"/>`;return `<g fill="#fff" opacity=".55" filter="url(#pt)">${c}</g>`}
+[[150,170,1],[700,120,1.4],[1250,230,.9],[1800,140,1.2],[2300,210,1]].forEach(a=>s+=cloud(...a));
+function bird(x,y,k){return `<path class="bird" style="animation-delay:${R(0,.8)}s" d="M${x} ${y}q${10*k} ${-8*k} ${20*k} 0q${10*k} ${-8*k} ${20*k} 0" fill="none" stroke="#4a3a3a" stroke-width="${3*k}" stroke-linecap="round"/>`}
+[[300,260,1],[340,300,.8],[380,250,.9],[420,320,.7],[1000,200,1],[1050,240,.8],[1600,300,.9],[2000,180,1]].forEach(a=>s+=bird(...a));
+{let st='<g id="stars" opacity="0">';for(let i=0;i<120;i++)st+=`<circle cx="${R(0,2600)}" cy="${R(10,520)}" r="${R(1,2.6)}" fill="#fff6dc"/>`;s=st+'</g>'+s}
+$('s0').innerHTML=PAINT+s;
+
+/* ---------- L1: far skyline + hills ---------- */
+s=`<path filter="url(#pt)" fill="#e6a9b3" opacity=".7" d="M0 760 Q300 640 600 720 T1200 700 T1900 690 T2600 720 T3300 680 T3800 720 V1000 H0Z"/>`;
+let x=0;
+while(x<3800){const w=R(60,140),h=R(90,330);const tall=x>1300&&x<2600;const hh=tall?h+180:h;
+ s+=`<rect x="${x}" y="${800-hh}" width="${w}" height="${hh+200}" fill="${tall?'#c9a3c7':'#d9a2ad'}" opacity=".75" filter="url(#pt2)"/>`;
+ if(!tall&&Math.random()<.3)s+=`<ellipse cx="${x+w/2}" cy="${800-hh}" rx="${w/3}" ry="${w/4}" fill="#d9a2ad" opacity=".75"/>`;
+ x+=w+R(4,30)}
+s+=`<path filter="url(#pt)" fill="#f0bdb8" d="M0 820 Q500 780 1000 810 T2000 800 T3000 815 T3800 805 V1000 H0Z"/>`;
+$('s1').innerHTML=PAINT+s;
+
+/* ---------- L2: main story world ---------- */
+s="";
+// ground
+s+=`<path filter="url(#pt)" fill="#e9c4a2" d="M0 830 Q1500 810 3000 828 T7000 820 V1000 H0Z"/><path filter="url(#pt)" fill="#d8ad8a" d="M0 880 Q2000 870 4000 885 T7000 878 V1000 H0Z"/>`;
+// Charminar
+{const c=700;let g=`<g filter="url(#pt2)">`;
+ g+=`<rect x="${c-150}" y="560" width="300" height="270" fill="#f0d7b2"/>`;
+ g+=`<rect x="${c+40}" y="560" width="110" height="270" fill="#dcb68c"/>`;
+ g+=`<path d="M${c-80} 830 V650 Q${c} 560 ${c+80} 650 V830Z" fill="#9c6b56"/>`;
+ g+=`<rect x="${c-160}" y="540" width="320" height="26" fill="#e8c9a0"/>`;
+ for(let i=0;i<7;i++)g+=`<path d="M${c-140+i*40} 540 v-26 q14 -16 28 0 v26z" fill="#f4dfbf"/>`;
+ g+=`<rect x="${c-150}" y="490" width="300" height="24" fill="#e8c9a0"/>`;
+ for(const m of [c-170,c+150]){g+=`<rect x="${m}" y="330" width="40" height="500" fill="#efd3ab"/><rect x="${m+24}" y="330" width="16" height="500" fill="#d6ae84"/>`;
+  for(const y of [560,470,400])g+=`<rect x="${m-8}" y="${y}" width="56" height="14" fill="#e3c095"/>`;
+  g+=`<ellipse cx="${m+20}" cy="326" rx="26" ry="30" fill="#f2dbb8"/><path d="M${m+20} 280 v20" stroke="#b58d5e" stroke-width="5"/>`}
+ g+=`<ellipse cx="${c}" cy="488" rx="40" ry="28" fill="#f2dbb8"/></g>`;s+=g}
+// old city houses
+x=930;const pas=["#f2b8a2","#b9d3c2","#f6dca4","#c9b6dd","#f0c6c0","#a9c8d3"];
+while(x<1600){const w=R(90,150),h=R(150,290);const col=pas[Math.floor(R(0,6))];
+ s+=`<g filter="url(#pt2)"><rect x="${x}" y="${830-h}" width="${w}" height="${h}" fill="${col}"/><rect x="${x-6}" y="${830-h-12}" width="${w+12}" height="14" fill="#fff6ea" opacity=".8"/>`;
+ for(let r=0;r<Math.floor(h/80);r++)for(let k=0;k<2;k++)s+=`<path d="M${x+18+k*(w/2)} ${830-h+40+r*80} v34 h${w/2-36} v-34 q-${(w/2-36)/2} -22 -${w/2-36} 0z" fill="#5d4a5e" opacity=".75"/>`;
+ s+=`</g>`;x+=w+R(6,20)}
+// station display board (LED)
+s+=`<g filter="url(#pt2)"><rect x="1690" y="600" width="18" height="230" fill="#5a5560"/><rect x="2080" y="600" width="18" height="230" fill="#5a5560"/>
+<rect x="1650" y="420" width="470" height="200" rx="8" fill="#2c2a38"/><rect x="1664" y="434" width="442" height="172" fill="#14164f"/></g>`;
+// station canopy
+s+=`<g filter="url(#pt2)"><path d="M1560 660 L2240 640 L2240 660 L1560 684Z" fill="#3e6b5e"/><rect x="1580" y="680" width="10" height="150" fill="#3e6b5e"/><rect x="2210" y="660" width="10" height="170" fill="#3e6b5e"/></g>`;
+// hitech towers
+x=2620;
+while(x<4650){if(x>2820&&x<3600){x=3600;continue}const w=R(110,170),h=R(330,560);const col=Math.random()<.5?"#8fb3c9":"#a6c4cf";
+ let g=`<g filter="url(#pt2)"><rect x="${x}" y="${830-h}" width="${w}" height="${h}" fill="${col}"/><rect x="${x+w*.62}" y="${830-h}" width="${w*.38}" height="${h}" fill="#6f93ab" opacity=".6"/>`;
+ for(let y=830-h+20;y<820;y+=26)g+=`<rect x="${x+8}" y="${y}" width="${w-16}" height="3" fill="#e9f3f6" opacity=".55"/>`;
+ s+=g+`</g>`;x+=w+R(10,30)}
+// billboard frame
+s+=`<g filter="url(#pt2)"><rect x="2950" y="690" width="22" height="140" fill="#3d3a46"/><rect x="3400" y="690" width="22" height="140" fill="#3d3a46"/>
+<rect x="2860" y="220" width="660" height="480" rx="6" fill="#2f5d4f"/><rect x="2848" y="210" width="684" height="16" fill="#3e6b5e"/></g>`;
+// trees helper
+function tree(x,y,k,dark){let g=`<g filter="url(#pt)"><rect x="${x-5*k}" y="${y-60*k}" width="${10*k}" height="${60*k}" fill="#6b4a3a"/>`;
+ const gs=dark?["#1f4d3c","#2b5e47","#173d30"]:["#3e7a56","#4f8f62","#2f6648"];
+ for(let i=0;i<7;i++)g+=`<ellipse cx="${x+R(-40,40)*k}" cy="${y-R(80,170)*k}" rx="${R(30,52)*k}" ry="${R(30,46)*k}" fill="${gs[i%3]}"/>`;
+ return g+`</g>`}
+[[4600,830,1.1],[3950,830,.9],[1540,830,1],[2300,830,1.2],[2560,830,.9],[3560,830,1.1],[3760,830,1],[4020,830,1.3]].forEach(a=>s+=tree(...a));
+s+='<g transform="translate(1000 0)">';
+// KLH campus — boundary wall + gate (from photos)
+{let g=`<g filter="url(#pt2)" transform="translate(-300 0)">`;
+ g+=`<rect x="3700" y="740" width="180" height="90" fill="#c9c9c6"/><rect x="3700" y="740" width="180" height="8" fill="#b3b3b0"/>`;
+ g+=`<rect x="3880" y="700" width="30" height="130" fill="#b9b9b6"/><rect x="4010" y="700" width="30" height="130" fill="#b9b9b6"/>`;
+ g+=`<rect x="3876" y="692" width="38" height="12" fill="#6e3b33"/><rect x="4006" y="692" width="38" height="12" fill="#6e3b33"/>`;
+ for(let i=0;i<10;i++)g+=`<rect x="${3914+i*10}" y="742" width="3" height="88" fill="#6b6f76"/>`;
+ g+=`<rect x="3910" y="742" width="100" height="5" fill="#6b6f76"/><rect x="3910" y="790" width="100" height="4" fill="#6b6f76"/>`;
+ // festive toran over gate
+ g+=`<path d="M3880 690 Q3960 730 4040 690" fill="none" stroke="#3e7a56" stroke-width="3"/>`;
+ for(let i=0;i<=8;i++){const t=i/8,x=3880+t*160,y=690+Math.sin(t*Math.PI)*20;g+=`<path d="M${x-6} ${y} l6 18 l6 -18z" fill="#3e7a56"/><circle cx="${x}" cy="${y+2}" r="6" fill="${i%2?'#ffb627':'#ff7a1a'}"/>`}
+ g+=`<rect x="3700" y="720" width="160" height="22" fill="#fbf1e4"/><text x="3780" y="736" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="13" fill="#c8102e">KL UNIVERSITY · BOWRAMPET</text>`;
+ g+=`<rect x="4040" y="740" width="40" height="90" fill="#c9c9c6"/></g>`;s+=g}
+// KLH building — left end block (same height as the tower)
+{const ex=3880,ew=180,top=330;let g=`<g filter="url(#pt2)">`;
+ g+=`<rect x="${ex}" y="${top}" width="${ew}" height="${830-top}" fill="#a79e9b"/>`;
+ g+=`<rect x="${ex}" y="${top}" width="24" height="${830-top}" fill="#8f8683"/>`;
+ // maroon louvre crown to match the tower
+ g+=`<rect x="${ex}" y="${top}" width="${ew}" height="70" fill="#6e3b33"/>`;
+ for(let x=ex+4;x<ex+ew;x+=7)g+=`<rect x="${x}" y="${top+6}" width="2" height="58" fill="#4f2823" opacity=".7"/>`;
+ g+=`<rect x="${ex-6}" y="${top+70}" width="${ew+6}" height="8" fill="#e8eaec"/>`;
+ // taupe band
+ for(let y=top+86;y<top+130;y+=8)g+=`<rect x="${ex}" y="${y}" width="${ew}" height="1.5" fill="#8a817e" opacity=".6"/>`;
+ g+=`<rect x="${ex-4}" y="${top+132}" width="${ew+4}" height="6" fill="#f2f2f0"/>`;
+ // horizontal louvres (two floors)
+ g+=`<rect x="${ex}" y="${top+138}" width="${ew}" height="170" fill="#6f747b"/>`;
+ for(let y=top+142;y<top+306;y+=9)g+=`<rect x="${ex}" y="${y}" width="${ew}" height="4" fill="#c9ccd0"/>`;
+ for(let i=0;i<4;i++)g+=`<rect x="${ex+56+i*16}" y="${top+190}" width="10" height="22" fill="#3c434b"/>`;
+ g+=`<rect x="${ex-4}" y="${top+308}" width="${ew+4}" height="6" fill="#f2f2f0"/>`;
+ // maroon panel + taupe
+ g+=`<rect x="${ex}" y="${top+314}" width="80" height="100" fill="#7a4136"/>`;
+ for(let x=ex+4;x<ex+80;x+=6)g+=`<rect x="${x}" y="${top+314}" width="1.5" height="100" fill="#5e3029" opacity=".5"/>`;
+ g+=`<rect x="${ex+14}" y="${top+348}" width="22" height="20" fill="#3c434b"/><rect x="${ex+44}" y="${top+348}" width="22" height="20" fill="#3c434b"/>`;
+ g+=`<rect x="${ex+80}" y="${top+314}" width="${ew-80}" height="100" fill="#b3aba8"/>`;
+ g+=`<rect x="${ex-4}" y="${top+414}" width="${ew+4}" height="5" fill="#f2f2f0"/>`;
+ // glass ground floor
+ g+=`<rect x="${ex}" y="${top+419}" width="${ew}" height="${830-top-419}" fill="#7f97aa"/>`;
+ for(let x=ex+20;x<ex+ew;x+=30)g+=`<rect x="${x}" y="${top+419}" width="3" height="${830-top-419}" fill="#dfe8ee"/>`;
+ // external staircase
+ g+=`<path d="M${ex+ew-40} 830 L${ex+ew+150} 726 L${ex+ew+150} 742 L${ex+ew-14} 830Z" fill="#f2f2f0"/>`;
+ g+=`<path d="M${ex+ew-40} 808 L${ex+ew+150} 704" stroke="#9aa0a6" stroke-width="3" fill="none"/>`;
+ for(let i=0;i<8;i++){const t=i/7,x=ex+ew-40+t*190,y=830-t*104;g+=`<rect x="${x}" y="${y-22}" width="2" height="22" fill="#9aa0a6"/>`}
+ s+=g+`</g>`}
+// KLH building — long wing with grey fins
+{const wx=4060,ww=500,top=520;let g=`<g filter="url(#pt2)">`;
+ g+=`<rect x="${wx}" y="${top}" width="${ww}" height="${830-top}" fill="#8d9198"/>`;
+ g+=`<path d="M${wx-8} ${top+4} L${wx+ww} ${top-14} V${top+44} L${wx-8} ${top+52}Z" fill="#7a4136"/>`;
+ for(let x=wx;x<wx+ww;x+=6)g+=`<rect x="${x}" y="${top}" width="2" height="44" fill="#5e3029" opacity=".6"/>`;
+ g+=`<rect x="${wx-8}" y="${top+50}" width="${ww+8}" height="8" fill="#eef0f0"/>`;
+ for(const fy of [top+58,top+108,top+158]){g+=`<rect x="${wx}" y="${fy}" width="${ww}" height="50" fill="#6f747b"/>`;
+  for(let x=wx+6;x<wx+ww;x+=22)g+=`<rect x="${x}" y="${fy}" width="10" height="50" fill="#c2c5c9"/>`;
+  g+=`<rect x="${wx-6}" y="${fy+46}" width="${ww+6}" height="6" fill="#eef0f0"/>`}
+ const gf=top+210;g+=`<rect x="${wx}" y="${gf}" width="${ww}" height="${830-gf}" fill="#efefeb"/>`;
+ for(let x=wx+20;x<wx+ww-20;x+=46)g+=`<rect x="${x}" y="${gf+22}" width="18" height="34" fill="#4c5560"/>`;
+ g+=`<rect x="${wx}" y="${gf+14}" width="${ww}" height="3" fill="#9aa0a6"/>`;
+ for(let x=wx;x<wx+ww;x+=12)g+=`<rect x="${x}" y="${gf}" width="1.5" height="14" fill="#9aa0a6"/>`;
+ // entrance steps
+ g+=`<rect x="${wx+ww-120}" y="790" width="110" height="40" fill="#5a6068"/>`;for(let i=0;i<4;i++)g+=`<rect x="${wx+ww-120}" y="${798+i*8}" width="110" height="3" fill="#c9cdd1"/>`;
+ // COGNIX banner on fins
+ g+=`<rect x="${wx+40}" y="${top+70}" width="200" height="54" fill="#ff3d7f"/><text x="${wx+140}" y="${top+105}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="22" fill="#fff">COGNIX ’27</text>`;
+ g+=`<rect x="${wx+290}" y="${top+70}" width="170" height="54" fill="#ffb627"/><text x="${wx+375}" y="${top+104}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="17" fill="#2a0a20">7–8 JAN 2027</text>`;
+ s+=g+`</g>`}
+// glass corner
+s+=`<g filter="url(#pt2)"><rect x="4555" y="560" width="30" height="270" fill="#8fa6b8"/><rect x="4560" y="560" width="3" height="270" fill="#e4eef4"/></g>`;
+// KLH main tower block
+{const tx=4585,tw=340,top=330;let g=`<g filter="url(#pt2)">`;
+ g+=`<rect x="${tx}" y="${top}" width="${tw}" height="${830-top}" fill="#b6bac0"/>`;
+ g+=`<rect x="${tx}" y="${top}" width="40" height="${830-top}" fill="#9a9ea5"/>`;
+ // maroon louvre band
+ g+=`<rect x="${tx}" y="${top}" width="${tw}" height="70" fill="#6e3b33"/>`;
+ for(let x=tx+4;x<tx+tw;x+=7)g+=`<rect x="${x}" y="${top+6}" width="2" height="58" fill="#4f2823" opacity=".7"/>`;
+ g+=`<rect x="${tx-6}" y="${top+70}" width="${tw+12}" height="8" fill="#e8eaec"/>`;
+ // sign box on roof
+ g+=`<rect x="${tx+40}" y="${top-78}" width="${tw-80}" height="70" fill="#f4f4f2"/><rect x="${tx+40}" y="${top-12}" width="${tw-80}" height="4" fill="#c7c9cc"/>`;
+ g+=`<defs><linearGradient id="hg" gradientUnits="userSpaceOnUse" x1="${tx+tw/2+14}" x2="${tx+tw/2+50}" y1="0" y2="0"><stop offset="0" stop-color="#e2432a"/><stop offset=".38" stop-color="#f0873a"/><stop offset=".62" stop-color="#18a59a"/><stop offset="1" stop-color="#1d4fa0"/></linearGradient></defs>`;
+ g+=`<text x="${tx+tw/2}" y="${top-34}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="800" font-size="42" letter-spacing="2"><tspan fill="#7a1a2a">KL</tspan><tspan fill="url(#hg)">H</tspan></text>`;
+ g+=`<text x="${tx+tw/2}" y="${top-16}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="11" fill="#4a4a50" letter-spacing="5">UNIVERSITY</text>`;
+ // flags on roof
+ g+=`<rect x="${tx+tw-30}" y="${top-130}" width="3" height="52" fill="#555"/><rect x="${tx+tw-27}" y="${top-130}" width="30" height="7" fill="#ff9933"/><rect x="${tx+tw-27}" y="${top-123}" width="30" height="7" fill="#fff"/><rect x="${tx+tw-27}" y="${top-116}" width="30" height="7" fill="#138808"/>`;
+ // gold emblem
+ g+=`<circle cx="${tx+150}" cy="${top+122}" r="26" fill="#3d3a3a"/><circle cx="${tx+150}" cy="${top+122}" r="21" fill="#c9a13b"/><circle cx="${tx+150}" cy="${top+122}" r="11" fill="none" stroke="#7a5a14" stroke-width="3"/>`;
+ // white window bay
+ g+=`<rect x="${tx+108}" y="${top+160}" width="88" height="${830-top-200}" fill="#f6f6f4"/>`;
+ for(let r=0;r<5;r++)for(let c=0;c<2;c++)g+=`<rect x="${tx+118+c*38}" y="${top+172+r*58}" width="30" height="42" fill="#3f4852"/><rect x="${tx+132+c*38}" y="${top+172+r*58}" width="2" height="42" fill="#f6f6f4"/>`;
+ // dark louvre box with white frame
+ g+=`<rect x="${tx+210}" y="${top+92}" width="120" height="150" fill="#f6f6f4"/><rect x="${tx+218}" y="${top+100}" width="104" height="134" fill="#4a4f57"/>`;
+ for(let x=tx+222;x<tx+320;x+=9)g+=`<rect x="${x}" y="${top+100}" width="3" height="134" fill="#6c727b"/>`;
+ // maroon accent column + lower windows
+ g+=`<rect x="${tx+tw-16}" y="${top+250}" width="16" height="${830-top-250}" fill="#6e3b33"/>`;
+ for(let r=0;r<3;r++)g+=`<rect x="${tx+220}" y="${top+280+r*70}" width="90" height="34" fill="#4c5560"/>`;
+ // left recessed column of slots
+ for(let r=0;r<8;r++)g+=`<rect x="${tx+12}" y="${top+100+r*48}" width="16" height="30" fill="#5c6168"/>`;
+ s+=g+`</g>`}
+// forecourt: cars + bikes
+{let g=`<g filter="url(#pt2)">`;
+ [[4130,"#c8102e"],[4210,"#cfd2d6"],[4290,"#3b4450"],[4980,"#e9e9e6"]].forEach(([x,c])=>{g+=`<path d="M${x} 828 v-18 q4 -14 18 -16 l14 -14 h28 l16 14 q14 2 16 16 v18z" fill="${c}"/><rect x="${x+24}" y="783" width="20" height="12" fill="#8fb0c8"/><rect x="${x+48}" y="783" width="16" height="12" fill="#8fb0c8"/><circle cx="${x+18}" cy="830" r="8" fill="#2a2a2e"/><circle cx="${x+74}" cy="830" r="8" fill="#2a2a2e"/>`});
+ for(let i=0;i<7;i++){const x=4380+i*24;g+=`<path d="M${x} 828 l8 -16 h10 l6 16" fill="none" stroke="#2f3238" stroke-width="3"/><circle cx="${x}" cy="828" r="5" fill="none" stroke="#2f3238" stroke-width="2.5"/><circle cx="${x+24}" cy="828" r="5" fill="none" stroke="#2f3238" stroke-width="2.5"/>`}
+ // paved forecourt
+ s+=`<rect x="3700" y="828" width="1400" height="10" fill="#c9c3bb" filter="url(#pt2)"/>`+g+`</g>`}
+// festival courtyard: shamiana tent + stage
+{const fx=5010;let g=`<g filter="url(#pt2)"><rect x="${fx}" y="560" width="14" height="270" fill="#6b4a3a"/><rect x="${fx+560}" y="560" width="14" height="270" fill="#6b4a3a"/>
+<path d="M${fx-30} 560 L${fx+287} 430 L${fx+604} 560Z" fill="#c8102e"/>`;
+ for(let i=0;i<12;i++)g+=`<path d="M${fx-30+i*53} 560 q26 40 53 0" fill="${i%2?'#ffb627':'#c8102e'}"/>`;
+ for(let i=0;i<6;i++)g+=`<path d="M${fx+i*100} 560 L${fx+287} 430" stroke="#ffb627" stroke-width="4"/>`;
+ g+=`<rect x="${fx+20}" y="760" width="540" height="70" fill="#f3e6d6"/><rect x="${fx+20}" y="760" width="540" height="12" fill="#e0ccb6"/></g>`;s+=g}
+// string lights
+{let g="";const cols=["#ffb627","#ff3d7f","#fff2c2"];
+ for(let seg=0;seg<5;seg++){const x0=4980+seg*200;for(let i=0;i<=10;i++){const t=i/10,xx=x0+t*200,yy=360+Math.sin(t*Math.PI)*60;g+=`<circle cx="${xx}" cy="${yy}" r="7" fill="${cols[i%3]}"/>`}
+  g+=`<path d="M${x0} 360 Q${x0+100} 480 ${x0+200} 360" fill="none" stroke="#5d4a5e" stroke-width="2"/>`}
+ s+=g}
+// lanterns
+for(let i=0;i<14;i++){const lx=R(4990,5520),ly=R(90,330),k=R(.6,1.2);
+ s+=`<g class="lant" style="animation-delay:${R(0,4)}s"><path d="M${lx-16*k} ${ly} h${32*k} l${-5*k} ${44*k} h${-22*k}z" fill="#ffa64d"/><ellipse cx="${lx}" cy="${ly+30*k}" rx="${8*k}" ry="${10*k}" fill="#fff0b8" opacity=".9"/></g>`}
+// diyas row
+for(let i=0;i<16;i++){const dx=5050+i*58;s+=`<path d="M${dx} 845 q14 14 28 0z" fill="#b5602f"/><ellipse cx="${dx+14}" cy="836" rx="5" ry="9" fill="#ffcf4d"/>`}
+s+='</g>';
+function board(x,name,code){return `<g filter="url(#pt2)"><rect x="${x+8}" y="660" width="6" height="170" fill="#3d3a46"/><rect x="${x+186}" y="660" width="6" height="170" fill="#3d3a46"/><rect x="${x}" y="600" width="200" height="70" rx="4" fill="#ffd21f"/><rect x="${x+4}" y="604" width="192" height="62" rx="3" fill="none" stroke="#1d1a2e" stroke-width="2"/><text x="${x+100}" y="638" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${name.length>11?19:23}" fill="#1d1a2e">${name}</text><text x="${x+100}" y="658" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" fill="#1d1a2e" letter-spacing="3">${code}</text></g>`}
+s+=board(890,'CHARMINAR','CMR · PF 1')+board(2580,'HITEC CITY','HTC · PF 2')+board(4250,'KLH BOWRAMPET','KLHB · PF 3');
+$('s2').innerHTML=PAINT+s;
+
+/* ---------- L3: foreground ---------- */
+s=`<rect x="0" y="962" width="8200" height="38" fill="#5a4038"/><rect x="0" y="958" width="8200" height="30" fill="url(#ties)"/><rect x="0" y="954" width="8200" height="6" fill="#8d8a96"/>`;
+x=40;while(x<8200){const t=Math.random();
+ if(t<.45){let g=`<g filter="url(#pt)">`;for(let i=0;i<6;i++)g+=`<ellipse cx="${x+R(-50,50)}" cy="${R(930,965)}" rx="${R(40,70)}" ry="${R(24,40)}" fill="${["#2b5e47","#3e7a56","#1f4d3c"][i%3]}"/>`;s+=g+`</g>`}
+ else if(t<.6){s+=`<g filter="url(#pt2)"><rect x="${x}" y="640" width="10" height="320" fill="#3d3a46"/><path d="M${x+5} 650 q30 -20 60 0" stroke="#3d3a46" stroke-width="8" fill="none"/><ellipse cx="${x+62}" cy="660" rx="14" ry="8" fill="#fff2c2"/></g>`}
+ x+=R(220,520)}
+$('s3').innerHTML=PAINT+s;
+
+/* ---------- Train ---------- */
+{let g=PAINT+`<g filter="url(#pt2)">`;
+ for(let c=0;c<3;c++){const cx=c*500;
+  g+=`<path d="M${cx+10} 40 h${c===2?430:470} ${c===2?'q60 0 60 60 v70':'v130'} h-${c===2?490:470}z" fill="#fbf1e4"/>`;
+  g+=`<rect x="${cx+10}" y="118" width="${c===2?488:470}" height="16" fill="#c8102e"/>`;
+  g+=`<rect x="${cx+10}" y="140" width="${c===2?490:470}" height="8" fill="#ffb627"/>`;
+  for(let w=0;w<5;w++){const wx=cx+36+w*82;g+=`<rect x="${wx}" y="58" width="60" height="44" rx="6" fill="#3b4c66"/>`;
+   if(Math.random()<.6)g+=`<circle cx="${wx+30+R(-12,12)}" cy="88" r="11" fill="#e0a98a"/><path d="M${wx+14} 104 q16 -24 32 0z" fill="${pas[w%6]}"/>`}
+  g+=`<rect x="${cx+10}" y="170" width="${c===2?490:470}" height="10" fill="#4b4752"/>`;
+ }
+ g+=`<path d="M1440 46 q52 6 58 60 h-58z" fill="#3b4c66"/>`;
+ g+=`<text x="520" y="132" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#fff" letter-spacing="3">ACM MAHOTSAV FESTIVAL LINE</text>`;
+ g+=`<path d="M700 40 l20 -24 l20 24 M710 16 h40" stroke="#3d3a46" stroke-width="4" fill="none"/></g>`;
+ for(let c=0;c<3;c++)for(const wx of [c*500+70,c*500+140,c*500+360,c*500+430])
+  g+=`<g class="wh" transform="translate(${wx} 182)"><circle r="17" fill="#3d3a46"/><g class="sp"><path d="M-12 0h24M0 -12v24" stroke="#9e9aa8" stroke-width="3"/></g><circle r="5" fill="#c8102e"/></g>`;
+ $('tr').innerHTML=g}
+
+/* ---------- Billboard posters ---------- */
+const EV=[
+ ["#c8102e","Day 1 · 7 Jan","COGNIX ’27","Hackathon. One day, one problem, one build."],
+ ["#2f6c8f","Day 2 · 8 Jan, 10 AM–3 PM","BGMI","Battlegrounds Mobile India, squad battle royale"],
+ ["#1d1a2e","Day 2 · 8 Jan, 10 AM–3 PM","CODM","Call of Duty: Mobile, team multiplayer"],
+ ["#e07a3a","Day 2 · Proposed","Fashion show","On stage alongside esports"],
+ ["#6f4fa0","Day 2 · Proposed","Dance & live band","Dance and music performances"],
+ ["#3e7a56","Day 2 · Proposed","Stand-up comedy","Comedy sets on the cultural stage"],
+];
+$('bb').innerHTML=EV.map(e=>`<div class="post" style="background:${e[0]}"><small>${e[1]}</small><h3>${e[2]}</h3><p>${e[3]}</p></div>`).join('');
+
+/* ---------- Scroll engine ---------- */
+const L=[$('L0'),$('L1'),$('L2'),$('L3')],ov=$('ov'),stage=$('stage');
+const CH=[["Departure",0],["Old city",.25],["Events",.5],["COGNIX",.68],["Campus",.87],["Festival",1]];
+$('ch').innerHTML=CH.map((c,i)=>`<button data-p="${c[1]}">${c[0]}</button>`).join('');
+const chb=[...$('ch').children];
+let travel=0,cur=0,mx=0;
+function size(){const mid=L[2].offsetWidth;travel=Math.max(1,mid-innerWidth);$('spacer').style.height=(innerHeight+travel*1.15)+'px'}
+addEventListener('resize',size);window.addEventListener('load',size);size();
+document.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:+b.dataset.p*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'})));
+addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
+const sky=[[0,[246,193,187],[251,217,207]],[.5,[247,200,160],[252,226,196]],[.78,[178,110,160],[240,170,160]],[1,[58,36,92],[150,80,120]]];
+function lerpC(a,b,t){return a.map((v,i)=>Math.round(v+(b[i]-v)*t))}
+function skyAt(p){for(let i=1;i<sky.length;i++)if(p<=sky[i][0]){const t=(p-sky[i-1][0])/(sky[i][0]-sky[i-1][0]);return[lerpC(sky[i-1][1],sky[i][1],t),lerpC(sky[i-1][2],sky[i][2],t)]}return[sky[3][1],sky[3][2]]}
+const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const wheels=[...document.querySelectorAll('.sp')];
+let last=-1,prevT=0,vel=0;
+const wind=$('wind');wind.innerHTML=Array.from({length:10},(_,i)=>`<i style="top:${i*10}%;width:${R(8,22)}vw;animation-delay:${R(0,.5)}s;animation-duration:${R(.35,.6)}s"></i>`).join('');
+const stars=document.getElementById('stars'),s2=$('s2'),trs=$('tr'),mst=$('mstop');
+function frame(){
+ const max=document.documentElement.scrollHeight-innerHeight;const tgt=max>0?scrollY/max:0;
+ cur+= rm?(tgt-cur):(tgt-cur)*.09;
+ vel+= (Math.abs(tgt-cur)*40-vel)*.15; if(!rm){wind.style.opacity=Math.min(1,Math.max(0,vel-.15)).toFixed(2);trs.style.transform=`skewX(${-Math.min(4,vel*3)}deg)`}
+ if(Math.abs(cur-last)>1e-5){
+  L.forEach((l,i)=>{const w=l.offsetWidth-innerWidth;l.style.transform=`translate3d(${-cur*w-mx*(i-1)*12}px,0,0)`});
+  ov.style.transform=`translate3d(${-cur*(L[2].offsetWidth-innerWidth)+mx*0}px,0,0)`;
+  const [a,b]=skyAt(cur);stage.style.background=`linear-gradient(rgb(${a}),rgb(${b}) 60%,rgb(${b}))`;
+  $('bar').style.width=(cur*100)+'%';
+  let k=0;CH.forEach((c,i)=>{if(cur>=c[1]-.12)k=i});chb.forEach((b,i)=>b.classList.toggle('on',i===k));
+  wheels.forEach(w=>w.setAttribute('transform',`rotate(${cur*7200})`));
+  stars.setAttribute('opacity',Math.max(0,Math.min(1,(cur-.72)/.22)).toFixed(2));
+  const lit=cur>.8;s2.classList.toggle('lit',lit);trs.classList.toggle('lit',lit);
+  mst.textContent=`${k+1}/${CH.length} · ${CH[k][0]}`;
+  last=cur}
+ requestAnimationFrame(frame)}
+frame();
+addEventListener('pointermove',()=>last=-1);
+
+
+// loader
+{let p=0;const lp=$('lp').parentElement;const tick=setInterval(()=>{p=Math.min(90,p+R(8,22));lp.style.setProperty('--lp',p+'%')},180);
+ const done=()=>{clearInterval(tick);lp.style.setProperty('--lp','100%');$('load').classList.add('punch');setTimeout(()=>$('load').classList.add('off'),rm?0:450)};
+ Promise.race([Promise.all([document.fonts?document.fonts.ready:0,new Promise(r=>addEventListener('load',r))]),new Promise(r=>setTimeout(r,2600))]).then(()=>setTimeout(done,rm?0:500))}
+// countdown to COGNIX build start, 7 Jan 2027 8:30 IST
+{const T=Date.parse('2027-01-07T08:30:00+05:30'),el=$('cd');
+ const up=()=>{let d=T-Date.now();if(d<=0){el.textContent='Now boarding';return}
+  const D=Math.floor(d/864e5),H=Math.floor(d/36e5)%24,M=Math.floor(d/6e4)%60,S=Math.floor(d/1e3)%60;
+  el.textContent=`${D}d ${String(H).padStart(2,'0')}h ${String(M).padStart(2,'0')}m ${String(S).padStart(2,'0')}s`};
+ up();setInterval(up,1000)}
+// help desk
+{const f=$('faq'),b=$('hd');const set=o=>{f.classList.toggle('on',o);f.setAttribute('aria-hidden',!o);b.setAttribute('aria-expanded',o);if(o)$('fx').focus();else b.focus()};
+ b.onclick=()=>set(true);$('fx').onclick=()=>set(false);addEventListener('keydown',e=>{if(e.key==='Escape'&&f.classList.contains('on'))set(false)})}
+// arrow keys jump between stops
+addEventListener('keydown',e=>{if(!/Arrow(Left|Right)/.test(e.key)||$('faq').classList.contains('on'))return;
+ const max=document.documentElement.scrollHeight-innerHeight,p=scrollY/max;let i=CH.findIndex(c=>c[1]>p+.01);
+ if(e.key==='ArrowLeft'){i=CH.length-1;for(let j=CH.length-1;j>=0;j--)if(CH[j][1]<p-.01){i=j;break}if(CH[0][1]>=p-.01)i=0}
+ if(i<0)i=CH.length-1;e.preventDefault();scrollTo({top:CH[i][1]*max,behavior:rm?'auto':'smooth'})});
+}
+</script>
+</body>
+</html>
