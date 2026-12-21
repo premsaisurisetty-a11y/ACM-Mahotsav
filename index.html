@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>ACM Mahotsav 2027</title>
-<meta name="claude:search" content="An illustrated horizontal-scroll storytelling website for ACM Mahotsav 2027, the technical fest of the ACM KLH student chapter. As the visitor scrolls, a festival train rides from old Hyderabad past Charminar, a station display board, a billboard of event posters and the tech corridor to the KLH campus gate and a lantern-lit festival courtyard with a boarding-pass registration card. It covers the COGNIX ’27 hackathon schedule, esports and cultural events on 7–8 January 2027 at KLH Bowrampet. Painterly gouache style with pastel pink skies turning to dusk, layered parallax depth, like an illustrated brand journey or travel story site.">
+<meta name="claude:search" content="An illustrated horizontal-scroll storytelling website for ACM Mahotsav 2027, the technical fest of the ACM KLH student chapter. As the visitor scrolls, an elevated metro train rides through a big city from old Hyderabad past Charminar, a station display board, a billboard of event posters and the tech corridor to the KLH campus gate and a lantern-lit festival courtyard with a boarding-pass registration card. It covers the COGNIX ’27 hackathon schedule, esports and cultural events on 7–8 January 2027 at KLH Bowrampet. Painterly gouache style with pastel pink skies turning to dusk, layered parallax depth, like an illustrated brand journey or travel story site.">
 <meta name="description" content="ACM Mahotsav 2027 · 7–8 January · KLH Bowrampet, Hyderabad. COGNIX ’27 hackathon, esports and a cultural day by the ACM KLH Student Chapter.">
 <meta property="og:title" content="ACM Mahotsav 2027 · Next stop, the festival">
 <meta property="og:description" content="7–8 January 2027 at KLH Bowrampet. COGNIX ’27 hackathon, BGMI and CODM, and a cultural day.">
@@ -48,7 +48,7 @@ button{cursor:pointer}
 .layer{position:absolute;left:0;bottom:0;height:100vh;will-change:transform}
 .layer svg{display:block;height:100%;width:auto}
 #grain{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:.35;mix-blend-mode:multiply;background:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .45  0 0 0 0 .35  0 0 0 0 .3  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
-#train{position:fixed;z-index:12;bottom:2.6vh;left:-24vh;height:18vh;animation:bob 1.1s ease-in-out infinite}
+#train{position:fixed;z-index:12;bottom:19.6vh;left:-14vh;height:15vh;animation:bob 1.1s ease-in-out infinite}
 #train svg{height:100%;width:auto;display:block}
 @keyframes bob{50%{transform:translateY(-.25vh)}}
 .bird{animation:flap .9s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -59,6 +59,7 @@ button{cursor:pointer}
 <div id="stage" aria-hidden="true">
   <div class="layer" id="L0"><svg id="s0" viewBox="0 0 2600 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
   <div class="layer" id="L1"><svg id="s1" viewBox="0 0 3800 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
+  <div class="layer" id="LC"><svg id="sc" viewBox="0 0 5400 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
   <div class="layer" id="L2"><svg id="s2" viewBox="0 0 7000 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
   <div id="train"><svg id="tr" viewBox="0 0 1500 200"></svg></div>
   <div class="layer" id="L3" style="z-index:14"><svg id="s3" viewBox="0 0 8200 1000" preserveAspectRatio="xMinYMax meet"></svg></div>
@@ -77,14 +78,19 @@ nav.ch button.on{background:var(--ink);color:var(--cream)}
 #bar{position:fixed;z-index:40;left:0;top:0;height:3px;background:var(--red);width:0}
 .mstop{display:none;background:rgba(251,241,228,.8);backdrop-filter:blur(8px);border-radius:30px;padding:8px 14px;font-size:13px;font-weight:500}
 @media(max-width:820px){nav.ch{display:none}.mstop{display:block}.logo{font-size:0;gap:0;padding:4px}}
-#wind{position:fixed;z-index:13;left:0;right:0;bottom:6vh;height:14vh;pointer-events:none;opacity:0}
+#wind{position:fixed;z-index:13;left:0;right:0;bottom:21vh;height:12vh;pointer-events:none;opacity:0}
 #wind i{position:absolute;height:2px;border-radius:2px;background:rgba(255,255,255,.85);animation:wd .5s linear infinite}
 @keyframes wd{from{transform:translateX(100vw)}to{transform:translateX(-30vw)}}
 #s2 rect,#s2 path{transition:fill 1.2s}
 #s2.lit rect[fill="#3f4852"],#s2.lit rect[fill="#4c5560"],#s2.lit rect[fill="#3c434b"],#s2.lit rect[fill="#7b8fa8"],#s2.lit rect[fill="#6d86a3"]{fill:#ffd98a}
 #s2.lit path[fill="#5d4a5e"]{fill:#ffcf7a}
+.w{transition:fill 1.2s}#s1.lit .w,#sc.lit .w{fill:#ffd98a}
+#traffic{position:fixed;z-index:13;left:0;right:0;bottom:0;height:8vh;pointer-events:none;overflow:hidden}
+#traffic .r{animation:drR linear infinite}#traffic .l{animation:drL linear infinite}
+@keyframes drR{from{transform:translateX(-20vw)}to{transform:translateX(120vw)}}
+@keyframes drL{from{transform:translateX(120vw) scaleX(-1)}to{transform:translateX(-20vw) scaleX(-1)}}
 #s2.lit rect[fill="#3b4c66"]{fill:#ffe3a8}
-#tr rect[fill="#3b4c66"]{transition:fill 1.2s}#tr.lit rect[fill="#3b4c66"]{fill:#ffe3a8}
+#tr rect[fill="#2e3a4c"],#tr rect[fill="#3a475a"]{transition:fill 1.2s}#tr.lit rect[fill="#2e3a4c"],#tr.lit rect[fill="#3a475a"]{fill:#ffe3a8}
 #hd{position:fixed;z-index:40;left:20px;bottom:20px;border:0;background:var(--cream);border-radius:40px;padding:11px 16px;font-weight:500;box-shadow:0 8px 24px rgba(40,20,40,.25)}
 #faq{position:fixed;z-index:60;top:0;bottom:0;left:0;width:min(420px,100vw);background:var(--cream);padding:24px;overflow:auto;transform:translateX(-105%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:20px 0 60px rgba(40,20,40,.25)}
 #faq.on{transform:none}
@@ -230,6 +236,7 @@ form button{width:100%;border:0;border-radius:40px;background:var(--red);color:#
 </div></div>
 
 <div id="wind" aria-hidden="true"></div>
+<div id="traffic" aria-hidden="true"></div>
 <button id="hd" aria-controls="faq" aria-expanded="false">Help desk ?</button>
 <aside id="faq" aria-label="Help desk" aria-hidden="true">
   <button class="x" id="fx" aria-label="Close help desk">×</button>
@@ -265,20 +272,43 @@ function bird(x,y,k){return `<path class="bird" style="animation-delay:${R(0,.8)
 {let st='<g id="stars" opacity="0">';for(let i=0;i<120;i++)st+=`<circle cx="${R(0,2600)}" cy="${R(10,520)}" r="${R(1,2.6)}" fill="#fff6dc"/>`;s=st+'</g>'+s}
 $('s0').innerHTML=PAINT+s;
 
-/* ---------- L1: far skyline + hills ---------- */
+/* ---------- L1: far skyline (dense) ---------- */
 s=`<path filter="url(#pt)" fill="#e6a9b3" opacity=".7" d="M0 760 Q300 640 600 720 T1200 700 T1900 690 T2600 720 T3300 680 T3800 720 V1000 H0Z"/>`;
-let x=0;
-while(x<3800){const w=R(60,140),h=R(90,330);const tall=x>1300&&x<2600;const hh=tall?h+180:h;
- s+=`<rect x="${x}" y="${800-hh}" width="${w}" height="${hh+200}" fill="${tall?'#c9a3c7':'#d9a2ad'}" opacity=".75" filter="url(#pt2)"/>`;
- if(!tall&&Math.random()<.3)s+=`<ellipse cx="${x+w/2}" cy="${800-hh}" rx="${w/3}" ry="${w/4}" fill="#d9a2ad" opacity=".75"/>`;
- x+=w+R(4,30)}
-s+=`<path filter="url(#pt)" fill="#f0bdb8" d="M0 820 Q500 780 1000 810 T2000 800 T3000 815 T3800 805 V1000 H0Z"/>`;
+x=0;
+while(x<3800){const w=R(46,120),h=R(160,470)*(x<500?.6:1);const col=["#d9a2ad","#cfa0c0","#c9a3c7","#d4a8b8"][Math.floor(R(0,4))];
+ let g=`<g opacity=".8" filter="url(#pt2)"><rect x="${x}" y="${800-h}" width="${w}" height="${h+200}" fill="${col}"/>`;
+ if(Math.random()<.25)g+=`<rect x="${x+w/2-2}" y="${800-h-40}" width="4" height="40" fill="${col}"/>`;
+ for(let y=800-h+16;y<780;y+=28)for(let wx=x+8;wx<x+w-10;wx+=16)if(Math.random()<.45)g+=`<rect class="w" x="${wx}" y="${y}" width="7" height="9" fill="${col}" opacity=".9"/>`;
+ s+=g+`</g>`;x+=w+R(2,14)}
+s+=`<path filter="url(#pt)" fill="#f0bdb8" d="M0 830 Q500 800 1000 820 T2000 812 T3000 822 T3800 815 V1000 H0Z"/>`;
 $('s1').innerHTML=PAINT+s;
+
+/* ---------- LC: big-city high-rises ---------- */
+s="";
+const cityCols=[["#b8c4d4","#9fb0c4"],["#d6c3b6","#c1aa9b"],["#a9bccb","#8ea4b7"],["#cdb9c9","#b59fb2"],["#c4cdd6","#aab6c2"]];
+function hi(x,w,h,ci){const [a,b]=cityCols[ci%cityCols.length];let g=`<g filter="url(#pt2)"><rect x="${x}" y="${820-h}" width="${w}" height="${h+30}" fill="${a}"/><rect x="${x+w*.68}" y="${820-h}" width="${w*.32}" height="${h+30}" fill="${b}"/>`;
+ for(let y=820-h+18;y<800;y+=22)for(let wx=x+8;wx<x+w-10;wx+=14)g+=`<rect class="w" x="${wx}" y="${y}" width="8" height="11" fill="#7b8fa8" opacity=".55"/>`;
+ if(Math.random()<.4)g+=`<rect x="${x+w*.2}" y="${820-h-16}" width="${w*.6}" height="16" fill="${b}"/>`;
+ return g+`</g>`}
+x=0;let ci=0;
+while(x<5400){
+ if(x>1900&&x<2200){ // Cyber Towers (Hitec City)
+  let g=`<g filter="url(#pt2)"><rect x="1960" y="420" width="220" height="410" fill="#c7d3de"/><ellipse cx="2070" cy="420" rx="110" ry="26" fill="#d9e2ea"/>`;
+  for(let y=440;y<820;y+=20)g+=`<rect x="1960" y="${y}" width="220" height="7" fill="#7f97ad" opacity=".7" class="w"/>`;
+  g+=`<rect x="2150" y="420" width="30" height="410" fill="#a9b8c6"/><rect x="2066" y="330" width="8" height="70" fill="#8a96a3"/></g>`;
+  s+=g;x=2200;continue}
+ if(x>3050&&x<3600){ // Durgam Cheruvu cable bridge
+  let g=`<g filter="url(#pt2)"><path d="M3070 760 H3580" stroke="#e8e4df" stroke-width="12"/><path d="M3320 760 L3335 360 L3350 760Z" fill="#eeeae4"/><path d="M3305 470 h60" stroke="#eeeae4" stroke-width="10"/>`;
+  for(let i=1;i<=9;i++){g+=`<path d="M3335 ${380+i*10} L${3335-i*26} 756" stroke="#f4f1ec" stroke-width="2"/><path d="M3335 ${380+i*10} L${3335+i*26} 756" stroke="#f4f1ec" stroke-width="2"/>`}
+  g+=`<path d="M3060 790 Q3320 770 3600 790 V830 H3060Z" fill="#7fa7b8" opacity=".7"/></g>`;s+=g;x=3600;continue}
+ const old=x<1300;const w=old?R(70,120):R(80,150),h=old?R(120,240):R(260,560);
+ s+=hi(x,w,h,ci++);x+=w+R(8,30)}
+$('sc').innerHTML=PAINT+s;
 
 /* ---------- L2: main story world ---------- */
 s="";
 // ground
-s+=`<path filter="url(#pt)" fill="#e9c4a2" d="M0 830 Q1500 810 3000 828 T7000 820 V1000 H0Z"/><path filter="url(#pt)" fill="#d8ad8a" d="M0 880 Q2000 870 4000 885 T7000 878 V1000 H0Z"/>`;
+s+=`<path filter="url(#pt)" fill="#cdc4bc" d="M0 830 Q1500 810 3000 828 T7000 820 V1000 H0Z"/><path filter="url(#pt)" fill="#b9afa7" d="M0 880 Q2000 870 4000 885 T7000 878 V1000 H0Z"/>`;
 // Charminar
 {const c=700;let g=`<g filter="url(#pt2)">`;
  g+=`<rect x="${c-150}" y="560" width="300" height="270" fill="#f0d7b2"/>`;
@@ -434,33 +464,63 @@ for(let i=0;i<14;i++){const lx=R(4990,5520),ly=R(90,330),k=R(.6,1.2);
 for(let i=0;i<16;i++){const dx=5050+i*58;s+=`<path d="M${dx} 845 q14 14 28 0z" fill="#b5602f"/><ellipse cx="${dx+14}" cy="836" rx="5" ry="9" fill="#ffcf4d"/>`}
 s+='</g>';
 function board(x,name,code){return `<g filter="url(#pt2)"><rect x="${x+8}" y="660" width="6" height="170" fill="#3d3a46"/><rect x="${x+186}" y="660" width="6" height="170" fill="#3d3a46"/><rect x="${x}" y="600" width="200" height="70" rx="4" fill="#ffd21f"/><rect x="${x+4}" y="604" width="192" height="62" rx="3" fill="none" stroke="#1d1a2e" stroke-width="2"/><text x="${x+100}" y="638" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${name.length>11?19:23}" fill="#1d1a2e">${name}</text><text x="${x+100}" y="658" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="12" fill="#1d1a2e" letter-spacing="3">${code}</text></g>`}
-s+=board(890,'CHARMINAR','CMR · PF 1')+board(2580,'HITEC CITY','HTC · PF 2')+board(4250,'KLH BOWRAMPET','KLHB · PF 3');
+
 $('s2').innerHTML=PAINT+s;
 
-/* ---------- L3: foreground ---------- */
-s=`<rect x="0" y="962" width="8200" height="38" fill="#5a4038"/><rect x="0" y="958" width="8200" height="30" fill="url(#ties)"/><rect x="0" y="954" width="8200" height="6" fill="#8d8a96"/>`;
-x=40;while(x<8200){const t=Math.random();
- if(t<.45){let g=`<g filter="url(#pt)">`;for(let i=0;i<6;i++)g+=`<ellipse cx="${x+R(-50,50)}" cy="${R(930,965)}" rx="${R(40,70)}" ry="${R(24,40)}" fill="${["#2b5e47","#3e7a56","#1f4d3c"][i%3]}"/>`;s+=g+`</g>`}
- else if(t<.6){s+=`<g filter="url(#pt2)"><rect x="${x}" y="640" width="10" height="320" fill="#3d3a46"/><path d="M${x+5} 650 q30 -20 60 0" stroke="#3d3a46" stroke-width="8" fill="none"/><ellipse cx="${x+62}" cy="660" rx="14" ry="8" fill="#fff2c2"/></g>`}
- x+=R(220,520)}
+/* ---------- L3: elevated metro viaduct ---------- */
+s="";
+// street + sidewalk
+s+=`<rect x="0" y="918" width="8200" height="12" fill="#a39d96"/><rect x="0" y="928" width="8200" height="72" fill="#3b3540"/>`;
+for(let x=0;x<8200;x+=70)s+=`<rect x="${x}" y="962" width="34" height="4" fill="#e8e2c8" opacity=".8"/>`;
+// street lights + trees under viaduct
+for(let x=60;x<8200;x+=340){s+=`<g filter="url(#pt2)"><rect x="${x}" y="860" width="5" height="60" fill="#55525c"/><path d="M${x+2} 862 q16 -8 30 0" stroke="#55525c" stroke-width="4" fill="none"/><ellipse cx="${x+30}" cy="865" rx="7" ry="4" fill="#fff2c2"/></g>`}
+for(let x=200;x<8200;x+=R(500,900)){let g=`<g filter="url(#pt)">`;for(let i=0;i<5;i++)g+=`<ellipse cx="${x+R(-40,40)}" cy="${R(880,915)}" rx="${R(30,50)}" ry="${R(20,32)}" fill="${["#2b5e47","#3e7a56","#1f4d3c"][i%3]}"/>`;s+=g+`</g>`}
+// pillars (T-shaped piers)
+const PIL=[];for(let x=140;x<8200;x+=480)PIL.push(x);
+PIL.forEach(x=>{s+=`<g filter="url(#pt2)"><rect x="${x-22}" y="838" width="44" height="82" fill="#cbc7c1"/><rect x="${x+2}" y="838" width="20" height="82" fill="#b1aca6"/><path d="M${x-78} 832 H${x+78} L${x+30} 864 H${x-30}Z" fill="#d4d0ca"/><path d="M${x} 832 H${x+78} L${x+30} 864 H${x}Z" fill="#bcb7b1"/></g>`});
+// box girder + parapet
+s+=`<g filter="url(#pt2)"><rect x="0" y="806" width="8200" height="28" fill="#d8d4ce"/><rect x="0" y="828" width="8200" height="6" fill="#a8a29b"/>`;
+PIL.forEach(x=>s+=`<rect x="${x+240}" y="806" width="2" height="28" fill="#a8a29b"/>`);
+s+=`<rect x="0" y="778" width="8200" height="30" fill="#e7e4df"/><rect x="0" y="774" width="8200" height="6" fill="#f3f1ed"/>`;
+for(let x=0;x<8200;x+=60)s+=`<rect x="${x}" y="780" width="1.5" height="28" fill="#c8c3bc"/>`;
+s+=`</g>`;
+// overhead electrification: masts, cantilever, catenary + contact wire
+PIL.forEach(x=>{s+=`<rect x="${x-3}" y="598" width="6" height="178" fill="#8a8f96"/><path d="M${x} 612 H${x+70} M${x} 626 L${x+70} 640" stroke="#8a8f96" stroke-width="3"/>`});
+{let d=`M0 612`;PIL.forEach(x=>d+=` Q${x-240} 628 ${x+70} 612`);s+=`<path d="${d}" fill="none" stroke="#5c6068" stroke-width="1.6"/><path d="M0 640 H8200" stroke="#4a4e56" stroke-width="1.6"/>`;
+ for(let x=20;x<8200;x+=80)s+=`<path d="M${x} 616 V640" stroke="#7a7e86" stroke-width=".8"/>`}
+// elevated stations
+function station(cx,name){let g=`<g filter="url(#pt2)">`;
+ g+=`<path d="M${cx-400} 594 Q${cx} 520 ${cx+400} 594 L${cx+400} 610 Q${cx} 538 ${cx-400} 610Z" fill="#eeebe6"/><path d="M${cx-400} 610 Q${cx} 538 ${cx+400} 610 L${cx+400} 616 Q${cx} 546 ${cx-400} 616Z" fill="#b4bec8"/>`;
+ for(const c of [-320,-160,0,160,320])g+=`<rect x="${cx+c-5}" y="${600-Math.cos(c/400)*0+ (Math.abs(c)/400)*8}" width="10" height="${176-(Math.abs(c)/400)*8}" fill="#c5cad0"/>`;
+ g+=`<rect x="${cx-400}" y="774" width="800" height="6" fill="#ffd21f"/>`;
+ g+=`<rect x="${cx-130}" y="626" width="260" height="38" rx="4" fill="#14306b"/><text x="${cx}" y="652" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="20" fill="#fff" letter-spacing="1">${name}</text>`;
+ g+=`<rect x="${cx-420}" y="780" width="840" height="54" fill="#dedad4"/><rect x="${cx-420}" y="834" width="840" height="12" fill="#b6b0a9"/>`;
+ return g+`</g>`}
+s+=station(800,'CHARMINAR')+station(4100,'HITEC CITY')+station(6540,'KLH BOWRAMPET');
 $('s3').innerHTML=PAINT+s;
 
-/* ---------- Train ---------- */
+/* ---------- Train: 3-car metro ---------- */
 {let g=PAINT+`<g filter="url(#pt2)">`;
- for(let c=0;c<3;c++){const cx=c*500;
-  g+=`<path d="M${cx+10} 40 h${c===2?430:470} ${c===2?'q60 0 60 60 v70':'v130'} h-${c===2?490:470}z" fill="#fbf1e4"/>`;
-  g+=`<rect x="${cx+10}" y="118" width="${c===2?488:470}" height="16" fill="#c8102e"/>`;
-  g+=`<rect x="${cx+10}" y="140" width="${c===2?490:470}" height="8" fill="#ffb627"/>`;
-  for(let w=0;w<5;w++){const wx=cx+36+w*82;g+=`<rect x="${wx}" y="58" width="60" height="44" rx="6" fill="#3b4c66"/>`;
-   if(Math.random()<.6)g+=`<circle cx="${wx+30+R(-12,12)}" cy="88" r="11" fill="#e0a98a"/><path d="M${wx+14} 104 q16 -24 32 0z" fill="${pas[w%6]}"/>`}
-  g+=`<rect x="${cx+10}" y="170" width="${c===2?490:470}" height="10" fill="#4b4752"/>`;
- }
- g+=`<path d="M1440 46 q52 6 58 60 h-58z" fill="#3b4c66"/>`;
- g+=`<text x="520" y="132" font-family="Inter Tight,sans-serif" font-weight="700" font-size="14" fill="#fff" letter-spacing="3">ACM MAHOTSAV FESTIVAL LINE</text>`;
- g+=`<path d="M700 40 l20 -24 l20 24 M710 16 h40" stroke="#3d3a46" stroke-width="4" fill="none"/></g>`;
- for(let c=0;c<3;c++)for(const wx of [c*500+70,c*500+140,c*500+360,c*500+430])
-  g+=`<g class="wh" transform="translate(${wx} 182)"><circle r="17" fill="#3d3a46"/><g class="sp"><path d="M-12 0h24M0 -12v24" stroke="#9e9aa8" stroke-width="3"/></g><circle r="5" fill="#c8102e"/></g>`;
- $('tr').innerHTML=g}
+ const cars=[[10,480],[500,480],[990,500]];
+ cars.forEach(([cx,cw],i)=>{
+  const nose=i===2;
+  g+= nose?`<path d="M${cx} 48 H${cx+cw-90} Q${cx+cw-30} 52 ${cx+cw-6} 120 L${cx+cw} 170 H${cx}Z" fill="#f4f4f2"/>`:`<rect x="${cx}" y="48" width="${cw}" height="122" rx="6" fill="#f4f4f2"/>`;
+  g+=`<rect x="${cx}" y="40" width="${nose?cw-100:cw}" height="10" rx="4" fill="#cfd3d7"/>`;
+  g+=`<rect x="${cx+60}" y="30" width="70" height="12" rx="3" fill="#b9bec4"/><rect x="${cx+cw-160}" y="30" width="60" height="12" rx="3" fill="#b9bec4"/>`;
+  g+=`<rect x="${cx+6}" y="64" width="${nose?cw-110:cw-12}" height="46" rx="5" fill="#2e3a4c"/>`;
+  for(let w=cx+20;w<cx+(nose?cw-120:cw-20);w+=46){if(Math.random()<.55)g+=`<circle cx="${w+12}" cy="94" r="10" fill="#e0a98a"/><path d="M${w-2} 112 q14 -24 28 0z" fill="${pas[Math.floor(R(0,6))]}"/>`}
+  for(let w=cx+30;w<cx+(nose?cw-120:cw-20);w+=46)g+=`<rect x="${w}" y="64" width="3" height="46" fill="#f4f4f2"/>`;
+  for(const d of (nose?[cx+90,cx+300]:[cx+90,cx+330])){g+=`<rect x="${d}" y="58" width="56" height="110" fill="#e6e8ea" stroke="#9aa0a6" stroke-width="2"/><path d="M${d+28} 58 V168" stroke="#9aa0a6" stroke-width="2"/><rect x="${d+6}" y="66" width="18" height="40" fill="#3a475a"/><rect x="${d+32}" y="66" width="18" height="40" fill="#3a475a"/>`}
+  g+=`<rect x="${cx}" y="126" width="${nose?cw-12:cw}" height="10" fill="#1d4fa0"/><rect x="${cx}" y="136" width="${nose?cw-8:cw}" height="6" fill="#c8102e"/>`;
+  g+=`<rect x="${cx}" y="168" width="${cw}" height="12" fill="#5a5e66"/>`;
+ });
+ g+=`<path d="M1405 60 Q1460 66 1478 118 H1405Z" fill="#26303e"/><circle cx="1484" cy="150" r="6" fill="#fff6c2"/>`;
+ g+=`<text x="560" y="122" font-family="Inter Tight,sans-serif" font-weight="700" font-size="12" fill="#1d4fa0" letter-spacing="3">ACM MAHOTSAV · FESTIVAL LINE</text>`;
+ // pantograph on middle car reaching to overhead wire
+ g+=`<path d="M690 32 L720 4 L760 32 M720 4 L700 -14 M690 -14 H770" stroke="#3d3a46" stroke-width="4" fill="none"/></g>`;
+ for(const c of cars)for(const wx of [c[0]+60,c[0]+120,c[0]+c[1]-120,c[0]+c[1]-60])
+  g+=`<g class="wh" transform="translate(${wx} 186)"><circle r="14" fill="#3d3a46"/><g class="sp"><path d="M-10 0h20M0 -10v20" stroke="#9e9aa8" stroke-width="3"/></g></g>`;
+ $('tr').innerHTML=g;$('tr').setAttribute('viewBox','0 -20 1500 220')}
 
 /* ---------- Billboard posters ---------- */
 const EV=[
@@ -474,12 +534,12 @@ const EV=[
 $('bb').innerHTML=EV.map(e=>`<div class="post" style="background:${e[0]}"><small>${e[1]}</small><h3>${e[2]}</h3><p>${e[3]}</p></div>`).join('');
 
 /* ---------- Scroll engine ---------- */
-const L=[$('L0'),$('L1'),$('L2'),$('L3')],ov=$('ov'),stage=$('stage');
+const MID=$('L2'),L=[$('L0'),$('L1'),$('LC'),MID,$('L3')],ov=$('ov'),stage=$('stage');
 const CH=[["Departure",0],["Old city",.25],["Events",.5],["COGNIX",.68],["Campus",.87],["Festival",1]];
 $('ch').innerHTML=CH.map((c,i)=>`<button data-p="${c[1]}">${c[0]}</button>`).join('');
 const chb=[...$('ch').children];
 let travel=0,cur=0,mx=0;
-function size(){const mid=L[2].offsetWidth;travel=Math.max(1,mid-innerWidth);$('spacer').style.height=(innerHeight+travel*1.15)+'px'}
+function size(){const mid=MID.offsetWidth;travel=Math.max(1,mid-innerWidth);$('spacer').style.height=(innerHeight+travel*1.15)+'px'}
 addEventListener('resize',size);window.addEventListener('load',size);size();
 document.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>scrollTo({top:+b.dataset.p*(document.documentElement.scrollHeight-innerHeight),behavior:'smooth'})));
 addEventListener('pointermove',e=>mx=e.clientX/innerWidth-.5);
@@ -496,14 +556,14 @@ function frame(){
  cur+= rm?(tgt-cur):(tgt-cur)*.09;
  vel+= (Math.abs(tgt-cur)*40-vel)*.15; if(!rm){wind.style.opacity=Math.min(1,Math.max(0,vel-.15)).toFixed(2);trs.style.transform=`skewX(${-Math.min(4,vel*3)}deg)`}
  if(Math.abs(cur-last)>1e-5){
-  L.forEach((l,i)=>{const w=l.offsetWidth-innerWidth;l.style.transform=`translate3d(${-cur*w-mx*(i-1)*12}px,0,0)`});
-  ov.style.transform=`translate3d(${-cur*(L[2].offsetWidth-innerWidth)+mx*0}px,0,0)`;
+  L.forEach((l,i)=>{const w=l.offsetWidth-innerWidth;l.style.transform=`translate3d(${-cur*w-mx*(i-1)*10}px,0,0)`});
+  ov.style.transform=`translate3d(${-cur*(MID.offsetWidth-innerWidth)}px,0,0)`;
   const [a,b]=skyAt(cur);stage.style.background=`linear-gradient(rgb(${a}),rgb(${b}) 60%,rgb(${b}))`;
   $('bar').style.width=(cur*100)+'%';
   let k=0;CH.forEach((c,i)=>{if(cur>=c[1]-.12)k=i});chb.forEach((b,i)=>b.classList.toggle('on',i===k));
   wheels.forEach(w=>w.setAttribute('transform',`rotate(${cur*7200})`));
   stars.setAttribute('opacity',Math.max(0,Math.min(1,(cur-.72)/.22)).toFixed(2));
-  const lit=cur>.8;s2.classList.toggle('lit',lit);trs.classList.toggle('lit',lit);
+  const lit=cur>.8;s2.classList.toggle('lit',lit);$('s1').classList.toggle('lit',lit);$('sc').classList.toggle('lit',lit);trs.classList.toggle('lit',lit);
   mst.textContent=`${k+1}/${CH.length} · ${CH[k][0]}`;
   last=cur}
  requestAnimationFrame(frame)}
@@ -511,6 +571,12 @@ frame();
 addEventListener('pointermove',()=>last=-1);
 
 
+// street traffic: autos, buses, cars
+{const V={auto:`<svg viewBox="0 0 90 60"><path d="M8 46 V22 Q10 6 34 6 H60 L72 26 H84 V46Z" fill="#2f8a4a"/><path d="M34 6 H60 L72 26 H40Z" fill="#ffd21f"/><rect x="40" y="12" width="24" height="12" fill="#2e3a4c"/><circle cx="20" cy="50" r="8" fill="#222"/><circle cx="72" cy="50" r="8" fill="#222"/></svg>`,
+ bus:`<svg viewBox="0 0 220 70"><rect x="4" y="6" width="210" height="48" rx="6" fill="#c8102e"/><rect x="12" y="14" width="190" height="18" fill="#2e3a4c"/><rect x="4" y="38" width="210" height="5" fill="#fff"/><circle cx="40" cy="58" r="9" fill="#222"/><circle cx="180" cy="58" r="9" fill="#222"/></svg>`,
+ car:`<svg viewBox="0 0 110 50"><path d="M4 40 V28 Q6 20 20 18 L36 6 H72 L88 18 Q104 20 106 28 V40Z" fill="#e9e9e6"/><rect x="40" y="10" width="18" height="10" fill="#2e3a4c"/><rect x="62" y="10" width="16" height="10" fill="#2e3a4c"/><circle cx="26" cy="42" r="7" fill="#222"/><circle cx="86" cy="42" r="7" fill="#222"/></svg>`};
+ const T=[["auto","r",7,0],["car","r",5,2],["bus","l",11,1],["car","l",6,4],["auto","l",8,6],["bus","r",12,5],["car","r",6,8]];
+ const tf=$('traffic');if(!rm)tf.innerHTML=T.map(([k,d,dur,del])=>`<div class="${d}" style="position:absolute;left:0;bottom:${d==='l'?'2.8vh':'.4vh'};animation-duration:${dur}s;animation-delay:-${del}s">${V[k].replace('<svg','<svg style="height:'+(k==='bus'?4.4:3.4)+'vh;width:auto;display:block"')}</div>`).join('')}
 // loader
 {let p=0;const lp=$('lp').parentElement;const tick=setInterval(()=>{p=Math.min(90,p+R(8,22));lp.style.setProperty('--lp',p+'%')},180);
  const done=()=>{clearInterval(tick);lp.style.setProperty('--lp','100%');$('load').classList.add('punch');setTimeout(()=>$('load').classList.add('off'),rm?0:450)};
